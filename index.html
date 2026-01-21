@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚽ Time Certo App</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: #1e1e1e;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header h1 {
+            text-align: center;
+            font-size: 2rem;
+            color: #00c853;
+            text-shadow: 0 0 20px rgba(0, 200, 83, 0.5);
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: #2c2c2c;
+            color: #b0b0b0;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .tab:hover {
+            background: #3a3a3a;
+        }
+
+        .tab.active {
+            background: linear-gradient(135deg, #00c853 0%, #00a344 100%);
+            color: #000000;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.3s ease-in;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .card {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 20px rgba(0, 200, 83, 0.1);
+        }
+
+        h2 {
+            color: #00c853;
+            margin-bottom: 20px;
+            font-size: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            color: #00c853;
+            font-weight: 600;
+        }
+
+        input,
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            background: #2c2c2c;
+            border: 2px solid #3a3a3a;
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #00c853;
+        }
+
+        .btn {
+            padding: 14px 28px;
+            background: linear-gradient(135deg, #00c853 0%, #00a344 100%);
+            color: #000000;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 200, 83, 0.4);
+        }
+
+        .btn-secondary {
+            background: #2c2c2c;
+            color: #00c853;
+            border: 2px solid #00c853;
+        }
+
+        .btn-danger {
+            background: #ff3b30;
+            color: #ffffff;
+        }
+
+        .player-list {
+            display: grid;
+            gap: 12px;
+        }
+
+        .player-card {
+            background: #2c2c2c;
+            border-radius: 10px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            transition: transform 0.2s;
+        }
+
+        .player-card:hover {
+            transform: translateX(5px);
+        }
+
+        .position-badge {
+            width: 50px;
+            height: 50px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 11px;
+            flex-shrink: 0;
+        }
+
+        .sport-badge {
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .sport-futsal {
+            background: rgba(255, 179, 0, 0.2);
+            color: #ffb300;
+        }
+
+        .sport-society {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .sport-campo {
+            background: rgba(0, 200, 83, 0.2);
+            color: #00c853;
+        }
+
+        .sport-basquete {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+        }
+
+        .sport-volei {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        .pos-gol {
+            background: rgba(255, 179, 0, 0.2);
+            color: #ffb300;
+        }
+
+        .pos-def {
+            background: rgba(33, 150, 243, 0.2);
+            color: #2196f3;
+        }
+
+        .pos-mei {
+            background: rgba(0, 200, 83, 0.2);
+            color: #00c853;
+        }
+
+        .pos-ata {
+            background: rgba(255, 59, 48, 0.2);
+            color: #ff3b30;
+        }
+
+        .pos-uni {
+            background: rgba(156, 39, 176, 0.2);
+            color: #9c27b0;
+        }
+
+        .player-info {
+            flex: 1;
+        }
+
+        .player-name {
+            font-weight: 600;
+            font-size: 16px;
+            margin-bottom: 4px;
+        }
+
+        .player-meta {
+            color: #b0b0b0;
+            font-size: 14px;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .player-rating {
+            background: rgba(0, 200, 83, 0.2);
+            color: #00c853;
+            padding: 6px 14px;
+            border-radius: 16px;
+            font-weight: 700;
+        }
+
+        .player-stats {
+            text-align: center;
+            min-width: 80px;
+        }
+
+        .stat-value {
+            font-size: 20px;
+            font-weight: 700;
+            color: #00c853;
+        }
+
+        .stat-label {
+            font-size: 11px;
+            color: #b0b0b0;
+            text-transform: uppercase;
+        }
+
+        .actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .icon-btn {
+            background: #3a3a3a;
+            border: none;
+            color: #ffffff;
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .icon-btn:hover {
+            background: #4a4a4a;
+        }
+
+        .icon-btn.delete {
+            color: #ff3b30;
+        }
+
+        .teams-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .team-card {
+            background: #2c2c2c;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .team-header {
+            background: linear-gradient(135deg, rgba(0, 200, 83, 0.3) 0%, rgba(0, 200, 83, 0.1) 100%);
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .team-name {
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .team-rating {
+            background: #00c853;
+            color: #000000;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+
+        .team-players {
+            padding: 20px;
+        }
+
+        .team-player {
+            padding: 10px;
+            margin-bottom: 8px;
+            background: #1e1e1e;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .ranking-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .ranking-table th {
+            background: #2c2c2c;
+            padding: 12px;
+            text-align: left;
+            color: #00c853;
+            font-weight: 600;
+        }
+
+        .ranking-table td {
+            padding: 12px;
+            border-bottom: 1px solid #2c2c2c;
+        }
+
+        .ranking-table tr:hover {
+            background: #2c2c2c;
+        }
+
+        .medal {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        .stat-card {
+            background: #2c2c2c;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .stat-card .value {
+            font-size: 32px;
+            font-weight: 700;
+            color: #00c853;
+        }
+
+        .stat-card .label {
+            color: #b0b0b0;
+            font-size: 14px;
+            margin-top: 8px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: #b0b0b0;
+        }
+
+        .empty-state-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+            opacity: 0.5;
+        }
+
+        .filter-bar {
+            background: #2c2c2c;
+            padding: 16px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar select {
+            width: auto;
+            min-width: 150px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #1e1e1e;
+            border-radius: 12px;
+            padding: 32px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .close-btn {
+            background: none;
+            border: none;
+            color: #ffffff;
+            font-size: 28px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="header">
+        <h1>⚽ Time Certo App</h1>
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('players')">👥 Jogadores</button>
+            <button class="tab" onclick="switchTab('generate')">⚽ Gerar Times</button>
+            <button class="tab" onclick="switchTab('history')">📊 Histórico</button>
+            <button class="tab" onclick="switchTab('ranking')">🏆 Ranking</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- ABA JOGADORES -->
+        <div id="tab-players" class="tab-content active">
+            <div class="card">
+                <h2>➕ Adicionar Jogador</h2>
+                <form id="playerForm" onsubmit="addPlayer(event)">
+                    <div class="form-group">
+                        <label for="playerName">Nome</label>
+                        <input type="text" id="playerName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="playerSport">Esporte</label>
+                        <select id="playerSport" required onchange="updatePositions()">
+                            <option value="futsal">🏟️ Futsal</option>
+                            <option value="society">⚽ Society</option>
+                            <option value="campo">🌱 Futebol de Campo</option>
+                            <option value="basquete">🏀 Basquete</option>
+                            <option value="volei">🏐 Vôlei</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="playerPosition">Posição</label>
+                        <select id="playerPosition" required></select>
+                    </div>
+                    <div class="form-group">
+                        <label for="playerRating">Nota (1-10)</label>
+                        <input type="range" id="playerRating" min="1" max="10" step="0.5" value="5"
+                            oninput="updateRatingDisplay()">
+                        <div
+                            style="text-align: center; color: #00c853; font-size: 24px; font-weight: 700; margin-top: 8px;">
+                            <span id="ratingDisplay">5.0</span>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn">Adicionar Jogador</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <div class="filter-bar">
+                    <select id="filterSport" onchange="renderPlayers()">
+                        <option value="">Todos os Esportes</option>
+                        <option value="futsal">🏟️ Futsal</option>
+                        <option value="society">⚽ Society</option>
+                        <option value="campo">🌱 Campo</option>
+                        <option value="basquete">🏀 Basquete</option>
+                        <option value="volei">🏐 Vôlei</option>
+                    </select>
+                    <select id="filterPosition" onchange="renderPlayers()">
+                        <option value="">Todas as Posições</option>
+                    </select>
+                </div>
+
+                <h2>📋 Meus Jogadores (<span id="playerCount">0</span>)</h2>
+                <div id="playersList" class="player-list"></div>
+            </div>
+
+            <!-- SEÇÃO DE CONVIDADOS -->
+            <div class="card" style="border: 2px solid #FDD835;">
+                <h2>🎫 Convidados (<span id="guestCount">0</span>)</h2>
+                <p style="color: #b0b0b0; margin-bottom: 16px; font-size: 14px;">
+                    Adicione jogadores temporários para o jogo de hoje (não são salvos permanentemente)
+                </p>
+
+                <form id="guestForm" style="margin-bottom: 20px;">
+                    <div
+                        style="display: grid; grid-template-columns: 2fr 1fr 1fr 1fr auto; gap: 12px; align-items: end;">
+                        <div class="form-group" style="margin: 0;">
+                            <label for="guestName">Nome</label>
+                            <input type="text" id="guestName" placeholder="Ex: Carlos" required>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label for="guestSport">Esporte</label>
+                            <select id="guestSport" required onchange="updateGuestPositions()">
+                                <option value="futsal">🏟️ Futsal</option>
+                                <option value="society">⚽ Society</option>
+                                <option value="campo">🌱 Campo</option>
+                                <option value="basquete">🏀 Basquete</option>
+                                <option value="volei">🏐 Vôlei</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label for="guestPosition">Posição</label>
+                            <select id="guestPosition" required></select>
+                        </div>
+                        <div class="form-group" style="margin: 0;">
+                            <label for="guestRating">Nota</label>
+                            <input type="number" id="guestRating" min="1" max="10" step="0.5" value="5" required
+                                style="text-align: center;">
+                        </div>
+                        <button type="submit" class="btn" style="margin: 0; white-space: nowrap;">➕ Adicionar</button>
+                    </div>
+                </form>
+
+                <div id="guestsList"></div>
+            </div>
+        </div>
+
+        <!-- ABA GERAR TIMES -->
+        <div id="tab-generate" class="tab-content">
+            <div class="card">
+                <h2>⚙️ Configuração</h2>
+                <div class="form-group">
+                    <label for="genSport">Esporte</label>
+                    <select id="genSport" onchange="updateGenPlayers()">
+                        <option value="futsal">🏟️ Futsal</option>
+                        <option value="society">⚽ Society</option>
+                        <option value="campo">🌱 Campo</option>
+                        <option value="basquete">🏀 Basquete</option>
+                        <option value="volei">🏐 Vôlei</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="numTeams">Número de Times</label>
+                    <select id="numTeams">
+                        <option value="2">2 times</option>
+                        <option value="3">3 times</option>
+                        <option value="4">4 times</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="playersPerTeam">Jogadores por Time</label>
+                    <select id="playersPerTeam">
+                        <option value="auto">Automático</option>
+                        <option value="5">5 jogadores</option>
+                        <option value="6">6 jogadores</option>
+                        <option value="7">7 jogadores</option>
+                    </select>
+                </div>
+                <button class="btn" onclick="generateTeams()">🎲 Gerar Times</button>
+                <button class="btn btn-secondary" onclick="regenerateTeams()" style="margin-top: 12px;">🔄
+                    Reorganizar</button>
+            </div>
+
+            <div id="teamsResult"></div>
+        </div>
+
+        <!-- ABA HISTÓRICO -->
+        <div id="tab-history" class="tab-content">
+            <div class="card">
+                <h2>📊 Histórico de Partidas</h2>
+                <div id="matchHistory"></div>
+            </div>
+        </div>
+
+        <!-- ABA RANKING -->
+        <div id="tab-ranking" class="tab-content">
+            <div class="card">
+                <div class="filter-bar">
+                    <select id="rankPeriod" onchange="updateRanking()">
+                        <option value="all">Todo o Período</option>
+                        <option value="month">Este Mês</option>
+                        <option value="year">Este Ano</option>
+                    </select>
+                    <select id="rankSport" onchange="updateRanking()">
+                        <option value="">Todos os Esportes</option>
+                        <option value="futsal">🏟️ Futsal</option>
+                        <option value="society">⚽ Society</option>
+                        <option value="campo">🌱 Campo</option>
+                        <option value="basquete">🏀 Basquete</option>
+                        <option value="volei">🏐 Vôlei</option>
+                    </select>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="value" id="totalMatches">0</div>
+                        <div class="label">Partidas</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value" id="totalPlayers">0</div>
+                        <div class="label">Jogadores</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="value" id="avgRating">0</div>
+                        <div class="label">Nota Média</div>
+                    </div>
+                </div>
+
+                <h2>🏆 Ranking de Vitórias</h2>
+                <table class="ranking-table">
+                    <thead>
+                        <tr>
+                            <th>Pos</th>
+                            <th>Jogador</th>
+                            <th>Vitórias</th>
+                            <th>Derrotas</th>
+                            <th>Empates</th>
+                            <th>%</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rankingTable"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Registrar Resultado -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>⚽ Registrar Resultado</h2>
+                <button class="close-btn" onclick="closeModal()">&times;</button>
+            </div>
+            <div id="resultForm"></div>
+        </div>
+    </div>
+
+    <script>
+        // ========================================
+        // DADOS E STORAGE
+        // ========================================
+
+        const SPORTS = {
+            futsal: {
+                name: 'Futsal',
+                icon: '🏟️',
+                positions: [
+                    { id: 'gol', name: 'Goleiro', abbr: 'GOL', class: 'pos-gol' },
+                    { id: 'fixo', name: 'Fixo', abbr: 'FIX', class: 'pos-def' },
+                    { id: 'ala', name: 'Ala', abbr: 'ALA', class: 'pos-mei' },
+                    { id: 'pivo', name: 'Pivô', abbr: 'PIV', class: 'pos-ata' }
+                ]
+            },
+            society: {
+                name: 'Society',
+                icon: '⚽',
+                positions: [
+                    { id: 'gol', name: 'Goleiro', abbr: 'GOL', class: 'pos-gol' },
+                    { id: 'zag', name: 'Zagueiro', abbr: 'ZAG', class: 'pos-def' },
+                    { id: 'lat', name: 'Lateral', abbr: 'LAT', class: 'pos-def' },
+                    { id: 'mei', name: 'Meio-campo', abbr: 'MEI', class: 'pos-mei' },
+                    { id: 'ata', name: 'Atacante', abbr: 'ATA', class: 'pos-ata' }
+                ]
+            },
+            campo: {
+                name: 'Futebol de Campo',
+                icon: '🌱',
+                positions: [
+                    { id: 'gol', name: 'Goleiro', abbr: 'GOL', class: 'pos-gol' },
+                    { id: 'zag', name: 'Zagueiro', abbr: 'ZAG', class: 'pos-def' },
+                    { id: 'lat', name: 'Lateral', abbr: 'LAT', class: 'pos-def' },
+                    { id: 'vol', name: 'Volante', abbr: 'VOL', class: 'pos-mei' },
+                    { id: 'mei', name: 'Meia', abbr: 'MEI', class: 'pos-mei' },
+                    { id: 'pon', name: 'Ponta', abbr: 'PON', class: 'pos-ata' },
+                    { id: 'ata', name: 'Atacante', abbr: 'ATA', class: 'pos-ata' }
+                ]
+            },
+            basquete: {
+                name: 'Basquete',
+                icon: '🏀',
+                positions: [
+                    { id: 'arm', name: 'Armador', abbr: 'ARM', class: 'pos-mei' },
+                    { id: 'esc', name: 'Escolta', abbr: 'ESC', class: 'pos-mei' },
+                    { id: 'ala', name: 'Ala', abbr: 'ALA', class: 'pos-ata' },
+                    { id: 'piv', name: 'Pivô', abbr: 'PIV', class: 'pos-def' }
+                ]
+            },
+            volei: {
+                name: 'Vôlei',
+                icon: '🏐',
+                positions: [
+                    { id: 'lev', name: 'Levantador', abbr: 'LEV', class: 'pos-mei' },
+                    { id: 'lib', name: 'Líbero', abbr: 'LIB', class: 'pos-def' },
+                    { id: 'pon', name: 'Ponta', abbr: 'PON', class: 'pos-ata' },
+                    { id: 'opo', name: 'Oposto', abbr: 'OPO', class: 'pos-ata' },
+                    { id: 'cen', name: 'Central', abbr: 'CEN', class: 'pos-def' }
+                ]
+            }
+        };
+
+        let players = JSON.parse(localStorage.getItem('players') || '[]');
+        let matches = JSON.parse(localStorage.getItem('matches') || '[]');
+        let guests = []; // Convidados (não salvos permanentemente)
+        let currentTeams = null;
+
+        // Inicializa propriedade 'playing' se não existir
+        players.forEach(p => {
+            if (p.playing === undefined) p.playing = true;
+        });
+
+        function save() {
+            localStorage.setItem('players', JSON.stringify(players));
+            localStorage.setItem('matches', JSON.stringify(matches));
+        }
+
+        // ========================================
+        // FUNÇÕES DE JOGADORES
+        // ========================================
+
+        function updatePositions() {
+            const sport = document.getElementById('playerSport').value;
+            const positionSelect = document.getElementById('playerPosition');
+            positionSelect.innerHTML = '';
+
+            SPORTS[sport].positions.forEach(pos => {
+                const option = document.createElement('option');
+                option.value = pos.id;
+                option.textContent = pos.name;
+                positionSelect.appendChild(option);
+            });
+        }
+
+        function updateRatingDisplay() {
+            const rating = document.getElementById('playerRating').value;
+            document.getElementById('ratingDisplay').textContent = parseFloat(rating).toFixed(1);
+        }
+
+        function addPlayer(e) {
+            e.preventDefault();
+
+            const form = document.getElementById('playerForm');
+            const editingId = form.dataset.editingId;
+
+            if (editingId) {
+                // MODO EDIÇÃO
+                const player = players.find(p => p.id === editingId);
+                if (player) {
+                    player.name = document.getElementById('playerName').value;
+                    player.sport = document.getElementById('playerSport').value;
+                    player.position = document.getElementById('playerPosition').value;
+                    player.rating = parseFloat(document.getElementById('playerRating').value);
+
+                    save();
+                    displayPlayers();
+                    alert('✅ Jogador atualizado!');
+                }
+
+                // Limpa modo edição
+                delete form.dataset.editingId;
+                const submitBtn = form.querySelector('button[type="submit"]');
+                submitBtn.textContent = 'Adicionar Jogador';
+                submitBtn.style.background = '';
+                submitBtn.style.color = '';
+            } else {
+                // MODO ADICIONAR
+                const player = {
+                    id: Date.now().toString(),
+                    name: document.getElementById('playerName').value,
+                    sport: document.getElementById('playerSport').value,
+                    position: document.getElementById('playerPosition').value,
+                    rating: parseFloat(document.getElementById('playerRating').value),
+                    wins: 0,
+                    losses: 0,
+                    draws: 0,
+                    playing: true,
+                    createdAt: new Date().toISOString()
+                };
+
+                players.push(player);
+                save();
+                displayPlayers();
+                alert('✅ Jogador adicionado!');
+            }
+
+            form.reset();
+            updateRatingDisplay();
+        }
+
+        function renderPlayers() {
+            const filterSport = document.getElementById('filterSport').value;
+            const filterPosition = document.getElementById('filterPosition').value;
+
+            let filtered = players;
+            if (filterSport) filtered = filtered.filter(p => p.sport === filterSport);
+            if (filterPosition) filtered = filtered.filter(p => p.position === filterPosition);
+
+            const container = document.getElementById('playersList');
+            document.getElementById('playerCount').textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">👥</div>
+                        <p>Nenhum jogador cadastrado</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = filtered.map(player => {
+                const sport = SPORTS[player.sport];
+                const position = sport.positions.find(p => p.id === player.position);
+                const winRate = player.wins + player.losses + player.draws > 0
+                    ? ((player.wins / (player.wins + player.losses + player.draws)) * 100).toFixed(0)
+                    : 0;
+
+                return `
+                    <div class="player-card" style="opacity: ${player.playing ? '1' : '0.5'}; border-left: 4px solid ${player.playing ? '#00c853' : '#666'};">
+                        <div class="position-badge ${position.class}">
+                            ${position.abbr}
+                        </div>
+                        <div class="player-info">
+                            <div class="player-name">${player.name}</div>
+                            <div class="player-meta">
+                                <span class="sport-badge sport-${player.sport}">${sport.icon} ${sport.name}</span>
+                                <span>${position.name}</span>
+                            </div>
+                        </div>
+                        <div class="player-stats">
+                            <div class="stat-value">${player.wins}</div>
+                            <div class="stat-label">Vitórias</div>
+                        </div>
+                        <div class="player-rating">⭐ ${player.rating.toFixed(1)}</div>
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <label style="display: flex; align-items: center; gap: 6px; cursor: pointer; padding: 8px 12px; background: ${player.playing ? '#00c85320' : '#66666620'}; border-radius: 8px; font-size: 13px; color: ${player.playing ? '#00c853' : '#999'};">
+                                <input type="checkbox" 
+                                       ${player.playing ? 'checked' : ''} 
+                                       onchange="togglePlaying('${player.id}')"
+                                       style="width: 18px; height: 18px; cursor: pointer;">
+                                Vai jogar?
+                            </label>
+                        </div>
+                        <div class="actions" style="display: flex; gap: 8px;">
+                            <button class="icon-btn" onclick="editPlayer('${player.id}')" title="Editar">✏️</button>
+                            <button class="icon-btn delete" onclick="deletePlayer('${player.id}')" title="Excluir">🗑️</button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function togglePlaying(playerId) {
+            const player = players.find(p => p.id === playerId);
+            if (player) {
+                player.playing = !player.playing;
+                save();
+                displayPlayers();
+            }
+        }
+
+        function editPlayer(playerId) {
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+
+            // Preenche o formulário com os dados do jogador
+            document.getElementById('playerName').value = player.name;
+            document.getElementById('playerSport').value = player.sport;
+            updatePositions(); // Atualiza posições do esporte
+            document.getElementById('playerPosition').value = player.position;
+            document.getElementById('playerRating').value = player.rating;
+            updateRatingDisplay();
+
+            // Guarda o ID para edição
+            document.getElementById('playerForm').dataset.editingId = playerId;
+
+            // Muda o texto do botão
+            const submitBtn = document.querySelector('#playerForm button[type="submit"]');
+            submitBtn.textContent = '💾 Salvar Alterações';
+            submitBtn.style.background = '#FDD835';
+            submitBtn.style.color = '#1a1a1a';
+
+            // Scroll para o formulário
+            document.querySelector('#playerForm').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function deletePlayer(playerId) {
+            const player = players.find(p => p.id === playerId);
+            if (!player) return;
+
+            if (confirm(`❌ Excluir ${player.name}?\n\nEsta ação não pode ser desfeita.`)) {
+                players = players.filter(p => p.id !== playerId);
+                save();
+                displayPlayers();
+            }
+        }
+
+        // ========================================
+        // FUNÇÕES DE CONVIDADOS
+        // ========================================
+
+        function updateGuestPositions() {
+            const sport = document.getElementById('guestSport').value;
+            const positionSelect = document.getElementById('guestPosition');
+            positionSelect.innerHTML = '';
+
+            SPORTS[sport].positions.forEach(pos => {
+                const option = document.createElement('option');
+                option.value = pos.id;
+                option.textContent = pos.name;
+                positionSelect.appendChild(option);
+            });
+        }
+
+        document.getElementById('guestForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const guest = {
+                id: `guest_${Date.now()}`,
+                name: document.getElementById('guestName').value,
+                sport: document.getElementById('guestSport').value,
+                position: document.getElementById('guestPosition').value,
+                rating: parseFloat(document.getElementById('guestRating').value),
+                wins: 0,
+                losses: 0,
+                draws: 0,
+                playing: true,
+                isGuest: true
+            };
+
+            guests.push(guest);
+            displayGuests();
+            e.target.reset();
+            document.getElementById('guestRating').value = 5;
+        });
+
+        function displayGuests() {
+            const container = document.getElementById('guestsList');
+            document.getElementById('guestCount').textContent = guests.length;
+
+            if (guests.length === 0) {
+                container.innerHTML = `
+                    <div style="text-align: center; padding: 30px; color: #666;">
+                        <div style="font-size: 48px; margin-bottom: 12px;">📭</div>
+                        <p>Nenhum convidado adicionado</p>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="player-list">
+                    ${guests.map(guest => {
+                const sport = SPORTS[guest.sport];
+                const position = sport.positions.find(p => p.id === guest.position);
+
+                return `
+                            <div class="player-card" style="border-left: 4px solid #FDD835;">
+                                <div class="position-badge ${position.class}">
+                                    ${position.abbr}
+                                </div>
+                                <div class="player-info">
+                                    <div class="player-name">
+                                        ${guest.name}
+                                        <span style="background: #FDD835; color: #1a1a1a; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; margin-left: 8px;">CONVIDADO</span>
+                                    </div>
+                                    <div class="player-meta">
+                                        <span class="sport-badge sport-${guest.sport}">${sport.icon} ${sport.name}</span>
+                                        <span>${position.name}</span>
+                                    </div>
+                                </div>
+                                <div class="player-rating">⭐ ${guest.rating.toFixed(1)}</div>
+                                <div class="actions">
+                                    <button class="icon-btn delete" onclick="removeGuest('${guest.id}')">🗑️</button>
+                                </div>
+                            </div>
+                        `;
+            }).join('')}
+                </div>
+            `;
+        }
+
+        function removeGuest(guestId) {
+            guests = guests.filter(g => g.id !== guestId);
+            displayGuests();
+        }
+
+        // ========================================
+        // GERAÇÃO DE TIMES
+        // ========================================
+
+        // ========================================
+        // PESOS POR POSIÇÃO (FUNDAMENTAL!)
+        // ========================================
+        const POSITION_WEIGHTS = {
+            // Futebol/Futsal
+            'gol': 1.30,    // Goleiro é crítico
+            'fixo': 1.15,   // Fixo/Zagueiro
+            'zag': 1.15,    // Zagueiro
+            'lat': 1.05,    // Lateral
+            'vol': 1.10,    // Volante
+            'mei': 1.10,    // Meio-campo
+            'ala': 1.10,    // Ala
+            'pon': 1.15,    // Ponta
+            'ata': 1.20,    // Atacante
+            'pivo': 1.20,   // Pivô
+
+            // Basquete
+            'arm': 1.15,    // Armador
+            'esc': 1.10,    // Escolta
+            'piv': 1.20,    // Pivô
+
+            // Vôlei
+            'lev': 1.25,    // Levantador (muito importante)
+            'lib': 1.15,    // Líbero
+            'cen': 1.10,    // Central
+            'opo': 1.15,    // Oposto
+        };
+
+        class TeamBalancer {
+            constructor() {
+                this.positionWeights = POSITION_WEIGHTS;
+            }
+
+            // ========================================
+            // MÉTRICA CORRETA: MÉDIA PONDERADA
+            // ========================================
+
+            /**
+             * Calcula a nota ponderada de um jogador
+             * nota_final = nota_base * peso_da_posição
+             */
+            getWeightedRating(player) {
+                const weight = this.positionWeights[player.position] || 1.0;
+                return player.rating * weight;
+            }
+
+            /**
+             * Calcula o SCORE do time (MÉDIA PONDERADA)
+             * NÃO é soma! É a média das notas ponderadas
+             */
+            calculateTeamScore(team) {
+                if (!team.players || team.players.length === 0) return 0;
+
+                const totalWeightedRating = team.players.reduce(
+                    (sum, player) => sum + this.getWeightedRating(player),
+                    0
+                );
+
+                // MÉDIA, não soma!
+                return totalWeightedRating / team.players.length;
+            }
+
+            /**
+             * Mantém compatibilidade (soma simples para exibição)
+             */
+            calculateTeamRating(team) {
+                if (!team.players || team.players.length === 0) return 0;
+                return team.players.reduce((sum, p) => sum + p.rating, 0);
+            }
+
+            // ========================================
+            // ALGORITMO PRINCIPAL
+            // ========================================
+
+            generateBalancedTeams(players, numTeams, playersPerTeam = null) {
+                if (!players || players.length === 0) return [];
+
+                const totalPlayers = players.length;
+                const actualPlayersPerTeam = playersPerTeam || Math.floor(totalPlayers / numTeams);
+                const selectedPlayers = players.slice(0, actualPlayersPerTeam * numTeams);
+
+                // Inicializa times vazios
+                const teams = [];
+                for (let i = 0; i < numTeams; i++) {
+                    teams.push({
+                        id: `team_${i + 1}`,
+                        name: `Time ${String.fromCharCode(65 + i)}`,
+                        players: []
+                    });
+                }
+
+                // Agrupa e ordena por posição E nota ponderada
+                const byPosition = this.groupAndSortByPosition(selectedPlayers);
+
+                // Distribui jogadores usando snake draft melhorado
+                this.distributePlayersBalanced(teams, byPosition);
+
+                // Otimiza o balanceamento com múltiplas iterações
+                const optimizedTeams = this.optimizeBalance(teams);
+
+                return optimizedTeams;
+            }
+
+            groupAndSortByPosition(players) {
+                const grouped = {};
+                players.forEach(p => {
+                    if (!grouped[p.position]) grouped[p.position] = [];
+                    grouped[p.position].push(p);
+                });
+
+                // Ordena por NOTA PONDERADA (não nota simples!)
+                Object.keys(grouped).forEach(pos => {
+                    grouped[pos].sort((a, b) =>
+                        this.getWeightedRating(b) - this.getWeightedRating(a)
+                    );
+                });
+
+                return grouped;
+            }
+
+            distributePlayersBalanced(teams, playersByPosition) {
+                // Ordena posições por IMPORTÂNCIA (peso) + quantidade
+                const positionOrder = Object.entries(playersByPosition)
+                    .sort(([posA, playersA], [posB, playersB]) => {
+                        const weightA = this.positionWeights[posA] || 1.0;
+                        const weightB = this.positionWeights[posB] || 1.0;
+
+                        // Primeiro por peso (mais importante primeiro)
+                        if (weightB !== weightA) return weightB - weightA;
+
+                        // Depois por quantidade (menos jogadores primeiro)
+                        return playersA.length - playersB.length;
+                    })
+                    .map(([pos]) => pos);
+
+                // Distribui cada posição usando snake draft
+                positionOrder.forEach(position => {
+                    const players = playersByPosition[position];
+                    this.distributePosition(teams, players);
+                });
+            }
+
+            distributePosition(teams, players) {
+                if (!players || players.length === 0) return;
+
+                let playerIndex = 0;
+                let round = 0;
+
+                while (playerIndex < players.length) {
+                    const isEvenRound = round % 2 === 0;
+
+                    // Ordena times por SCORE (média ponderada), não soma!
+                    const sortedTeams = teams
+                        .map((team, index) => ({
+                            team,
+                            index,
+                            score: this.calculateTeamScore(team)
+                        }))
+                        .sort((a, b) => a.score - b.score);
+
+                    const teamOrder = isEvenRound
+                        ? sortedTeams.map(t => t.index)
+                        : sortedTeams.map(t => t.index).reverse();
+
+                    for (const teamIndex of teamOrder) {
+                        if (playerIndex >= players.length) break;
+                        teams[teamIndex].players.push(players[playerIndex]);
+                        playerIndex++;
+                    }
+
+                    round++;
+                }
+            }
+
+            optimizeBalance(teams) {
+                const maxIterations = 300; // Aumentado para melhor otimização
+                let iteration = 0;
+                let improved = true;
+                let optimizedTeams = JSON.parse(JSON.stringify(teams));
+
+                while (improved && iteration < maxIterations) {
+                    improved = false;
+                    const currentDiff = this.calculateScoreDifference(optimizedTeams);
+
+                    // Tenta swap entre todos os pares de times
+                    for (let i = 0; i < optimizedTeams.length - 1; i++) {
+                        for (let j = i + 1; j < optimizedTeams.length; j++) {
+                            const candidate = this.trySwapBetweenTeams(
+                                JSON.parse(JSON.stringify(optimizedTeams)),
+                                i,
+                                j
+                            );
+
+                            if (candidate) {
+                                const newDiff = this.calculateScoreDifference(candidate);
+
+                                // Aceita se melhorou o score médio
+                                if (newDiff < currentDiff - 0.01) {
+                                    optimizedTeams = candidate;
+                                    improved = true;
+                                    break;
+                                }
+                            }
+                        }
+                        if (improved) break;
+                    }
+
+                    iteration++;
+                }
+
+                console.log(`✅ Otimização concluída em ${iteration} iterações`);
+                console.log(`📊 Diferença de score final: ${this.calculateScoreDifference(optimizedTeams).toFixed(3)}`);
+
+                return optimizedTeams;
+            }
+
+            trySwapBetweenTeams(teams, teamIndex1, teamIndex2) {
+                const team1 = teams[teamIndex1];
+                const team2 = teams[teamIndex2];
+
+                if (!team1.players.length || !team2.players.length) return null;
+
+                let bestSwap = null;
+                let bestImprovement = 0;
+
+                // Tenta trocar jogadores de MESMA posição
+                const positions1 = [...new Set(team1.players.map(p => p.position))];
+                const positions2 = [...new Set(team2.players.map(p => p.position))];
+                const commonPos = positions1.filter(p => positions2.includes(p));
+
+                for (const position of commonPos) {
+                    const players1 = team1.players.filter(p => p.position === position);
+                    const players2 = team2.players.filter(p => p.position === position);
+
+                    for (const p1 of players1) {
+                        for (const p2 of players2) {
+                            // Calcula melhoria usando SCORE (média ponderada)
+                            const currentScore1 = this.calculateTeamScore(team1);
+                            const currentScore2 = this.calculateTeamScore(team2);
+                            const currentDiff = Math.abs(currentScore1 - currentScore2);
+
+                            // Simula a troca
+                            const tempPlayers1 = team1.players.filter(p => p.id !== p1.id);
+                            tempPlayers1.push(p2);
+                            const tempPlayers2 = team2.players.filter(p => p.id !== p2.id);
+                            tempPlayers2.push(p1);
+
+                            const newScore1 = this.calculateTeamScore({ players: tempPlayers1 });
+                            const newScore2 = this.calculateTeamScore({ players: tempPlayers2 });
+                            const newDiff = Math.abs(newScore1 - newScore2);
+
+                            const improvement = currentDiff - newDiff;
+
+                            if (improvement > bestImprovement) {
+                                bestImprovement = improvement;
+                                bestSwap = { p1, p2, position };
+                            }
+                        }
+                    }
+                }
+
+                if (bestSwap && bestImprovement > 0.005) {
+                    // Realiza o swap
+                    const newTeams = JSON.parse(JSON.stringify(teams));
+                    const t1 = newTeams[teamIndex1];
+                    const t2 = newTeams[teamIndex2];
+
+                    const idx1 = t1.players.findIndex(p => p.id === bestSwap.p1.id);
+                    const idx2 = t2.players.findIndex(p => p.id === bestSwap.p2.id);
+
+                    if (idx1 !== -1 && idx2 !== -1) {
+                        const temp = t1.players[idx1];
+                        t1.players[idx1] = t2.players[idx2];
+                        t2.players[idx2] = temp;
+                        return newTeams;
+                    }
+                }
+
+                return null;
+            }
+
+            calculateScoreDifference(teams) {
+                if (teams.length < 2) return 0;
+                const scores = teams.map(t => this.calculateTeamScore(t));
+                return Math.max(...scores) - Math.min(...scores);
+            }
+
+            // ========================================
+            // ANÁLISE E MÉTRICAS
+            // ========================================
+
+            analyzeBalance(teams) {
+                const scores = teams.map(t => this.calculateTeamScore(t));
+                const ratings = teams.map(t => this.calculateTeamRating(t));
+
+                const maxScore = Math.max(...scores);
+                const minScore = Math.min(...scores);
+                const avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+                const scoreDiff = maxScore - minScore;
+
+                const maxRating = Math.max(...ratings);
+                const minRating = Math.min(...ratings);
+
+                return {
+                    // Score (média ponderada) - MÉTRICA PRINCIPAL
+                    maxScore: maxScore.toFixed(2),
+                    minScore: minScore.toFixed(2),
+                    avgScore: avgScore.toFixed(2),
+                    scoreDiff: scoreDiff.toFixed(2),
+                    scoreDiffPercent: ((scoreDiff / avgScore) * 100).toFixed(1),
+
+                    // Rating (soma simples) - MÉTRICA SECUNDÁRIA
+                    max: maxRating.toFixed(1),
+                    min: minRating.toFixed(1),
+                    diff: (maxRating - minRating).toFixed(1),
+                    diffPercent: (((maxRating - minRating) / ((maxRating + minRating) / 2)) * 100).toFixed(1),
+
+                    // Qualidade baseada em SCORE
+                    quality: scoreDiff <= avgScore * 0.03 ? 'Excelente' :
+                        scoreDiff <= avgScore * 0.07 ? 'Muito Bom' :
+                            scoreDiff <= avgScore * 0.12 ? 'Bom' : 'Precisa Melhorar'
+                };
+            }
+
+            /**
+             * Retorna detalhes completos de um time
+             */
+            getTeamDetails(team) {
+                const score = this.calculateTeamScore(team);
+                const totalRating = this.calculateTeamRating(team);
+                const playerCount = team.players.length;
+
+                // Distribuição por posição
+                const positionDistribution = {};
+                team.players.forEach(p => {
+                    if (!positionDistribution[p.position]) {
+                        positionDistribution[p.position] = {
+                            count: 0,
+                            totalRating: 0,
+                            players: []
+                        };
+                    }
+                    positionDistribution[p.position].count++;
+                    positionDistribution[p.position].totalRating += p.rating;
+                    positionDistribution[p.position].players.push(p);
+                });
+
+                return {
+                    name: team.name,
+                    score: score.toFixed(2),
+                    avgRating: (totalRating / playerCount).toFixed(2),
+                    totalRating: totalRating.toFixed(1),
+                    playerCount: playerCount,
+                    positionDistribution: positionDistribution
+                };
+            }
+        }
+
+        const balancer = new TeamBalancer();
+
+        function updateGenPlayers() {
+            // Update when sport changes
+        }
+
+        function generateTeams() {
+            const sport = document.getElementById('genSport').value;
+
+            // Filtra apenas jogadores confirmados + convidados do esporte
+            const playingPlayers = players.filter(p => p.sport === sport && p.playing);
+            const sportGuests = guests.filter(g => g.sport === sport);
+            const allPlayers = [...playingPlayers, ...sportGuests];
+
+            if (allPlayers.length < 4) {
+                alert(`❌ Você precisa de pelo menos 4 jogadores!\n\n✅ Marcados: ${playingPlayers.length}\n🎫 Convidados: ${sportGuests.length}\n\n💡 Dica: Marque quem vai jogar ou adicione convidados.`);
+                return;
+            }
+
+            const numTeams = parseInt(document.getElementById('numTeams').value);
+            const playersPerTeam = document.getElementById('playersPerTeam').value;
+            const ppt = playersPerTeam === 'auto' ? null : parseInt(playersPerTeam);
+
+            currentTeams = {
+                sport: sport,
+                teams: balancer.generateBalancedTeams(allPlayers, numTeams, ppt),
+                date: new Date().toISOString()
+            };
+
+            displayTeams(currentTeams.teams, sport);
+        }
+
+        function regenerateTeams() {
+            if (!currentTeams) {
+                generateTeams();
+                return;
+            }
+
+            const sport = currentTeams.sport;
+            const sportPlayers = players.filter(p => p.sport === sport);
+            const shuffled = [...sportPlayers].sort(() => Math.random() - 0.5);
+
+            currentTeams.teams = balancer.generateBalancedTeams(
+                shuffled,
+                currentTeams.teams.length,
+                currentTeams.teams[0].players.length
+            );
+
+            displayTeams(currentTeams.teams, sport);
+        }
+
+        function displayTeams(teams, sport) {
+            const sportData = SPORTS[sport];
+            const container = document.getElementById('teamsResult');
+
+            // Análise de balanceamento
+            const analysis = balancer.analyzeBalance(teams);
+            const qualityColor =
+                analysis.quality.includes('Excelente') ? '#00c853' :
+                    analysis.quality.includes('Bom') ? '#ffb300' : '#ff3b30';
+
+            let html = `
+                <div class="card" style="background: linear-gradient(135deg, rgba(0, 200, 83, 0.1), rgba(0, 200, 83, 0.02)); border: 2px solid ${qualityColor}; margin-bottom: 20px;">
+                    <h2 style="color: ${qualityColor};">
+                        ${analysis.quality.includes('Excelente') || analysis.quality.includes('Muito Bom') ? '✅' : '⚠️'}
+                        Balanceamento: ${analysis.quality}
+                    </h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="value" style="color: ${qualityColor};">${analysis.scoreDiff}</div>
+                            <div class="label">Diferença de Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value" style="color: ${qualityColor};">${analysis.scoreDiffPercent}%</div>
+                            <div class="label">Variação %</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">${analysis.maxScore}</div>
+                            <div class="label">Maior Score</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="value">${analysis.minScore}</div>
+                            <div class="label">Menor Score</div>
+                        </div>
+                    </div>
+                    <div style="margin-top: 16px; padding: 12px; background: rgba(0, 200, 83, 0.05); border-radius: 8px; font-size: 13px; color: #b0b0b0;">
+                        💡 <strong style="color: #00c853;">Score</strong> = Média ponderada (goleiro vale mais, atacante também). <br>
+                        Métrica correta para times com diferentes quantidades de jogadores.
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>⚽ Times Gerados</h2>
+                    <div class="teams-grid">
+            `;
+
+            teams.forEach(team => {
+                const score = balancer.calculateTeamScore(team);
+                const rating = balancer.calculateTeamRating(team);
+                html += `
+                    <div class="team-card">
+                        <div class="team-header">
+                            <div class="team-name">
+                                ${team.name}
+                                <div style="font-size: 12px; font-weight: 400; opacity: 0.8; margin-top: 4px;">
+                                    ${team.players.length} jogadores
+                                </div>
+                            </div>
+                            <div>
+                                <div class="team-rating" style="margin-bottom: 4px;">
+                                    📊 ${score.toFixed(2)}
+                                </div>
+                                <div style="font-size: 11px; opacity: 0.7;">
+                                    Total: ${rating.toFixed(1)}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="team-players">
+                            ${team.players.map(p => {
+                    const pos = sportData.positions.find(pos => pos.id === p.position);
+                    return `
+                                    <div class="team-player">
+                                        <span><strong>${pos.abbr}</strong> ${p.name}</span>
+                                        <span style="color: #00c853;">${p.rating.toFixed(1)}</span>
+                                    </div>
+                                `;
+                }).join('')}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    
+                    <div style="margin-top: 20px; padding: 20px; background: #2c2c2c; border-radius: 12px;">
+                        <h3 style="color: #00c853; margin-bottom: 16px;">📸 Gerar Imagem para Compartilhar</h3>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-bottom: 16px;">
+                            ${teams.map((team, index) => `
+                                <div style="background: #1e1e1e; padding: 16px; border-radius: 8px;">
+                                    <label style="display: block; margin-bottom: 8px; color: #00c853; font-weight: 600;">
+                                        ${team.name}
+                                    </label>
+                                    <input type="text" 
+                                           id="teamCustomName${index}" 
+                                           placeholder="Ex: Time Laranja"
+                                           value="${team.name}"
+                                           style="width: 100%; padding: 10px; margin-bottom: 12px; background: #2c2c2c; border: 2px solid #3a3a3a; border-radius: 8px; color: #ffffff; font-size: 14px;"
+                                           onchange="updateImagePreview()">
+                                    
+                                    <label style="display: block; margin-bottom: 8px; color: #b0b0b0; font-size: 13px;">Cor do Time</label>
+                                    <input type="hidden" id="teamColor${index}" value="${index === 0 ? '#FF8C00' : '#000000'}">
+                                    
+                                    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px;">
+                                        <button onclick="selectTeamColor(${index}, '#FF8C00', this)" 
+                                                class="color-btn ${index === 0 ? 'selected' : ''}"
+                                                style="background: #FF8C00; height: 45px; border: 3px solid ${index === 0 ? '#00c853' : 'transparent'}; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Laranja">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#000000', this)" 
+                                                class="color-btn ${index === 1 ? 'selected' : ''}"
+                                                style="background: #000000; height: 45px; border: 3px solid ${index === 1 ? '#00c853' : '#3a3a3a'}; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Preto">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#E53935', this)" 
+                                                class="color-btn"
+                                                style="background: #E53935; height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Vermelho">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#1E88E5', this)" 
+                                                class="color-btn"
+                                                style="background: #1E88E5; height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Azul">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#43A047', this)" 
+                                                class="color-btn"
+                                                style="background: #43A047; height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Verde">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#FDD835', this)" 
+                                                class="color-btn"
+                                                style="background: #FDD835; height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Amarelo">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#FFFFFF', this)" 
+                                                class="color-btn"
+                                                style="background: #FFFFFF; height: 45px; border: 3px solid #3a3a3a; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Branco">
+                                        </button>
+                                        <button onclick="selectTeamColor(${index}, '#9C27B0', this)" 
+                                                class="color-btn"
+                                                style="background: #9C27B0; height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s;"
+                                                title="Roxo">
+                                        </button>
+                                        <button onclick="document.getElementById('customColorPicker${index}').click()" 
+                                                class="color-btn"
+                                                style="background: linear-gradient(135deg, #FF0000 0%, #FFFF00 25%, #00FF00 50%, #00FFFF 75%, #0000FF 100%); height: 45px; border: 3px solid transparent; border-radius: 8px; cursor: pointer; transition: all 0.2s; position: relative; overflow: hidden;"
+                                                title="Personalizado">
+                                            <span style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(0,0,0,0.7); color: white; padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 600;">+</span>
+                                        </button>
+                                        <input type="color" 
+                                               id="customColorPicker${index}" 
+                                               style="display: none;"
+                                               onchange="selectCustomColor(${index}, this.value)">
+                                    </div>
+                                </div>
+                            `).join('')}
+                        </div>
+                        <button class="btn" onclick="generateTeamImage()" style="margin-bottom: 12px;">
+                            📸 Gerar Imagem dos Times
+                        </button>
+                        <button class="btn btn-secondary" onclick="downloadTeamImage()">
+                            💾 Baixar Imagem
+                        </button>
+                    </div>
+
+                    <button class="btn" onclick="showResultModal()" style="margin-top: 20px;">
+                        ✅ Registrar Resultado da Partida
+                    </button>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function showResultModal() {
+            if (!currentTeams) return;
+
+            const modal = document.getElementById('resultModal');
+            const formContainer = document.getElementById('resultForm');
+
+            let html = '<div class="form-group"><label>Qual time venceu?</label>';
+
+            currentTeams.teams.forEach((team, i) => {
+                html += `
+                    <button class="btn" onclick="saveMatchResult(${i})" style="margin-bottom: 10px;">
+                        ${team.name} (${balancer.calculateTeamRating(team).toFixed(1)})
+                    </button>
+                `;
+            });
+
+            html += `
+                <button class="btn btn-secondary" onclick="saveMatchResult(-1)">
+                    Empate
+                </button>
+            </div>`;
+
+            formContainer.innerHTML = html;
+            modal.classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.remove('active');
+        }
+
+        function saveMatchResult(winnerIndex) {
+            const match = {
+                id: Date.now().toString(),
+                sport: currentTeams.sport,
+                teams: currentTeams.teams,
+                winner: winnerIndex,
+                date: new Date().toISOString()
+            };
+
+            matches.push(match);
+
+            // Atualiza estatísticas dos jogadores
+            currentTeams.teams.forEach((team, teamIndex) => {
+                team.players.forEach(player => {
+                    const p = players.find(pl => pl.id === player.id);
+                    if (p) {
+                        if (winnerIndex === -1) {
+                            p.draws++;
+                        } else if (teamIndex === winnerIndex) {
+                            p.wins++;
+                        } else {
+                            p.losses++;
+                        }
+                    }
+                });
+            });
+
+            save();
+            closeModal();
+            alert('✅ Resultado registrado!');
+            renderPlayers();
+            updateRanking();
+        }
+
+        // ========================================
+        // HISTÓRICO
+        // ========================================
+
+        function renderHistory() {
+            const container = document.getElementById('matchHistory');
+
+            if (matches.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <p>Nenhuma partida registrada</p>
+                    </div>
+                `;
+                return;
+            }
+
+            const sorted = [...matches].reverse();
+            container.innerHTML = sorted.map(match => {
+                const sport = SPORTS[match.sport];
+                const date = new Date(match.date);
+                const winnerTeam = match.winner >= 0 ? match.teams[match.winner] : null;
+
+                return `
+                    <div class="card" style="background: #2c2c2c; margin-bottom: 16px;">
+                        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+                            <span class="sport-badge sport-${match.sport}">${sport.icon} ${sport.name}</span>
+                            <span style="color: #b0b0b0;">${date.toLocaleDateString('pt-BR')}</span>
+                        </div>
+                        <div style="font-size: 18px; font-weight: 600; margin-bottom: 12px;">
+                            ${winnerTeam ? `🏆 ${winnerTeam.name} Venceu` : '🤝 Empate'}
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px;">
+                            ${match.teams.map((team, i) => `
+                                <div style="background: ${i === match.winner ? 'rgba(0, 200, 83, 0.1)' : '#1e1e1e'}; padding: 12px; border-radius: 8px;">
+                                    <div style="font-weight: 600;">${team.name}</div>
+                                    <div style="color: #00c853;">${balancer.calculateTeamRating(team).toFixed(1)}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // ========================================
+        // RANKING
+        // ========================================
+
+        function updateRanking() {
+            const period = document.getElementById('rankPeriod').value;
+            const sport = document.getElementById('rankSport').value;
+
+            let filteredPlayers = [...players];
+            if (sport) filteredPlayers = filteredPlayers.filter(p => p.sport === sport);
+
+            // Filtro por período
+            if (period === 'month') {
+                const now = new Date();
+                const monthStart = new Date(now.getFullYear(), now.getMonth(), 1);
+                // Simplificado - em produção, filtrar matches por data
+            }
+
+            // Estatísticas gerais
+            const totalPlayers = filteredPlayers.length;
+            const totalMatches = matches.filter(m => !sport || m.sport === sport).length;
+            const avgRating = totalPlayers > 0
+                ? (filteredPlayers.reduce((sum, p) => sum + p.rating, 0) / totalPlayers).toFixed(1)
+                : 0;
+
+            document.getElementById('totalMatches').textContent = totalMatches;
+            document.getElementById('totalPlayers').textContent = totalPlayers;
+            document.getElementById('avgRating').textContent = avgRating;
+
+            // Ranking
+            const sorted = filteredPlayers.sort((a, b) => {
+                const totalA = a.wins + a.losses + a.draws;
+                const totalB = b.wins + b.losses + b.draws;
+                if (totalA === 0 && totalB === 0) return 0;
+                if (totalA === 0) return 1;
+                if (totalB === 0) return -1;
+                return b.wins - a.wins;
+            });
+
+            const rankingTable = document.getElementById('rankingTable');
+            rankingTable.innerHTML = sorted.map((player, index) => {
+                const total = player.wins + player.losses + player.draws;
+                const winRate = total > 0 ? ((player.wins / total) * 100).toFixed(0) : 0;
+                const medal = index === 0 ? '🥇' : index === 1 ? '🥈' : index === 2 ? '🥉' : '';
+                const sportData = SPORTS[player.sport];
+
+                return `
+                    <tr>
+                        <td>${medal} ${index + 1}º</td>
+                        <td>
+                            <div><strong>${player.name}</strong></div>
+                            <div style="font-size: 12px; color: #b0b0b0;">
+                                ${sportData.icon} ${sportData.name}
+                            </div>
+                        </td>
+                        <td style="color: #00c853; font-weight: 700;">${player.wins}</td>
+                        <td style="color: #ff3b30;">${player.losses}</td>
+                        <td style="color: #ffb300;">${player.draws}</td>
+                        <td style="font-weight: 600;">${winRate}%</td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        // ========================================
+        // GERAÇÃO DE IMAGEM PARA COMPARTILHAR
+        // ========================================
+
+        let generatedImageDataUrl = null;
+
+        function selectTeamColor(teamIndex, color, buttonElement) {
+            // Atualiza o valor do input hidden
+            document.getElementById(`teamColor${teamIndex}`).value = color;
+
+            // Remove seleção de todos os botões do time
+            const allButtons = buttonElement.parentElement.querySelectorAll('.color-btn');
+            allButtons.forEach(btn => {
+                btn.style.border = btn.style.background === '#000000' || btn.style.background === 'rgb(0, 0, 0)'
+                    ? '3px solid #3a3a3a'
+                    : btn.style.background === '#FFFFFF' || btn.style.background === 'rgb(255, 255, 255)'
+                        ? '3px solid #3a3a3a'
+                        : '3px solid transparent';
+            });
+
+            // Destaca o botão selecionado
+            buttonElement.style.border = '3px solid #00c853';
+
+            // Atualiza preview se já foi gerado
+            updateImagePreview();
+        }
+
+        function selectCustomColor(teamIndex, color) {
+            // Atualiza o valor do input hidden
+            document.getElementById(`teamColor${teamIndex}`).value = color;
+
+            // Remove seleção de todos os botões
+            const container = document.getElementById(`customColorPicker${teamIndex}`).parentElement.parentElement;
+            const allButtons = container.querySelectorAll('.color-btn');
+            allButtons.forEach(btn => {
+                btn.style.border = btn.style.background === '#000000' || btn.style.background === 'rgb(0, 0, 0)'
+                    ? '3px solid #3a3a3a'
+                    : btn.style.background === '#FFFFFF' || btn.style.background === 'rgb(255, 255, 255)'
+                        ? '3px solid #3a3a3a'
+                        : '3px solid transparent';
+            });
+
+            // Destaca o botão personalizado
+            const customBtn = allButtons[allButtons.length - 1];
+            customBtn.style.border = '3px solid #00c853';
+
+            // Atualiza preview
+            updateImagePreview();
+        }
+
+        function generateTeamImage() {
+            if (!currentTeams || !currentTeams.teams) {
+                alert('❌ Nenhum time gerado!');
+                return;
+            }
+
+            const teams = currentTeams.teams;
+
+            // Cria canvas
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+
+            // Dimensões
+            const width = 800;
+            const padding = 40;
+            const teamSpacing = 60;
+
+            // Calcula altura baseada no número de jogadores
+            const maxPlayers = Math.max(...teams.map(t => t.players.length));
+            const playerHeight = 45;
+            const teamHeaderHeight = 70;
+            const headerHeight = 100;
+            const footerHeight = 80;
+
+            const height = headerHeight +
+                (teams.length * (teamHeaderHeight + (maxPlayers * playerHeight) + teamSpacing)) +
+                footerHeight;
+
+            canvas.width = width;
+            canvas.height = height;
+
+            // Fundo BRANCO (combina com uniforme laranja/preto)
+            ctx.fillStyle = '#ffffff';
+            ctx.fillRect(0, 0, width, height);
+
+            // Header
+            ctx.fillStyle = '#00c853';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('TIME CERTO ⚽', width / 2, 65);
+
+            let currentY = headerHeight + 40;
+
+            // Desenha cada time
+            teams.forEach((team, index) => {
+                const color = document.getElementById(`teamColor${index}`).value;
+                const customName = document.getElementById(`teamCustomName${index}`).value || team.name;
+
+                // Barra colorida do time
+                ctx.fillStyle = color;
+                ctx.fillRect(padding, currentY, width - (padding * 2), 4);
+                currentY += 15;
+
+                // Nome do time (SEM EMOJI - só a cor!)
+                ctx.fillStyle = color;
+                ctx.font = 'bold 36px Arial';
+                ctx.textAlign = 'left';
+                ctx.fillText(customName.toUpperCase(), padding + 20, currentY + 30);
+
+                currentY += 60;
+
+                // Jogadores (PRETO para contraste com fundo branco)
+                ctx.fillStyle = '#1a1a1a';
+                ctx.font = '28px Arial';
+
+                team.players.forEach(player => {
+                    ctx.fillText(player.name, padding + 40, currentY);
+                    currentY += playerHeight;
+                });
+
+                currentY += teamSpacing;
+            });
+
+            // Footer
+            currentY = height - 45;
+            ctx.fillStyle = '#00c853';
+            ctx.font = '24px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('Leva a camisa certa 👕⚽', width / 2, currentY);
+
+            // Salva imagem
+            generatedImageDataUrl = canvas.toDataURL('image/png');
+
+            // Mostra preview
+            showImagePreview();
+
+            alert('✅ Imagem gerada! Clique em "Baixar Imagem" ou veja o preview.');
+        }
+
+        function showImagePreview() {
+            if (!generatedImageDataUrl) return;
+
+            // Cria modal para preview
+            const modal = document.createElement('div');
+            modal.style.cssText = `
+                position: fixed;
+                top: 0;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                background: rgba(0, 0, 0, 0.9);
+                z-index: 10000;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+            `;
+
+            const container = document.createElement('div');
+            container.style.cssText = `
+                max-width: 90%;
+                max-height: 90%;
+                background: #1e1e1e;
+                border-radius: 12px;
+                padding: 20px;
+                overflow: auto;
+            `;
+
+            const closeBtn = document.createElement('button');
+            closeBtn.textContent = '✕ Fechar';
+            closeBtn.className = 'btn btn-secondary';
+            closeBtn.style.marginBottom = '16px';
+            closeBtn.onclick = () => document.body.removeChild(modal);
+
+            const img = document.createElement('img');
+            img.src = generatedImageDataUrl;
+            img.style.cssText = 'max-width: 100%; border-radius: 8px;';
+
+            const downloadBtn = document.createElement('button');
+            downloadBtn.textContent = '💾 Baixar';
+            downloadBtn.className = 'btn';
+            downloadBtn.style.marginTop = '16px';
+            downloadBtn.onclick = () => {
+                downloadTeamImage();
+                document.body.removeChild(modal);
+            };
+
+            container.appendChild(closeBtn);
+            container.appendChild(img);
+            container.appendChild(downloadBtn);
+            modal.appendChild(container);
+            document.body.appendChild(modal);
+        }
+
+        function downloadTeamImage() {
+            if (!generatedImageDataUrl) {
+                alert('❌ Gere a imagem primeiro!');
+                return;
+            }
+
+            const link = document.createElement('a');
+            const date = new Date().toLocaleDateString('pt-BR').replace(/\//g, '-');
+            link.download = `times-${date}.png`;
+            link.href = generatedImageDataUrl;
+            link.click();
+
+            alert('✅ Imagem baixada! Agora você pode compartilhar no WhatsApp.');
+        }
+
+        function updateImagePreview() {
+            // Re-gera imagem se já foi gerada antes
+            if (generatedImageDataUrl && currentTeams) {
+                generateTeamImage();
+            }
+        }
+
+        // ========================================
+        // NAVEGAÇÃO
+        // ========================================
+
+        function switchTab(tab) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+
+            event.target.classList.add('active');
+            document.getElementById(`tab-${tab}`).classList.add('active');
+
+            if (tab === 'history') renderHistory();
+            if (tab === 'ranking') updateRanking();
+        }
+
+        // ========================================
+        // INICIALIZAÇÃO
+        // ========================================
+
+        window.addEventListener('DOMContentLoaded', () => {
+            updatePositions();
+            updateGuestPositions();
+            updateRatingDisplay();
+            renderPlayers();
+            displayGuests();
+            updateRanking();
+        });
+    </script>
+</body>
+
+</html>
